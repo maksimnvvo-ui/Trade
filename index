@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crypto Pulse — Telegram-канал про крипту</title>
+<meta name="description" content="Криптоновини, аналітика ринку та навчальні матеріали в Telegram-каналі Crypto Pulse.">
+<meta name="theme-color" content="#07070c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* ЗМІНА НАЗВИ: шукайте "Crypto Pulse" (header, hero, footer). ЗМІНА ПОСИЛАННЯ: атрибут href кнопки з id="cta". */
+:root{
+  --bg:#07070c; --bg2:#10101a; --line:rgba(255,255,255,.09);
+  --tx:#f2f4f8; --mut:#a3a9bd;
+  --g:#19f58b; --p:#8b5cf6; --p2:#c4a1ff;
+  --disp:"Unbounded","Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px); background:var(--bg); height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0; min-height:100%; background:var(--bg); color:var(--tx); font:400 1rem/1.6 var(--body); overflow-x:hidden; -webkit-font-smoothing:antialiased}
+
+/* Background */
+.bg{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+.bg::before{content:""; position:absolute; inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px; opacity:.35;
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 20%,transparent 75%); mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 20%,transparent 75%)}
+.orb{position:absolute; border-radius:50%; filter:blur(90px); opacity:.5; animation:drift 18s ease-in-out infinite alternate}
+.orb.a{width:380px; height:380px; background:var(--p); top:-120px; right:-100px}
+.orb.b{width:340px; height:340px; background:var(--g); opacity:.22; bottom:-120px; left:-120px; animation-delay:-7s}
+.hex{position:absolute; width:var(--s); height:calc(var(--s)*.866); left:var(--x); top:var(--y);
+  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+  background:linear-gradient(135deg,var(--g),var(--p)); opacity:.12; animation:float var(--t) ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-40px,50px) scale(1.15)}}
+@keyframes float{to{transform:translateY(-26px) rotate(14deg)}}
+
+/* Layout */
+.wrap{position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:0 20px}
+header{display:flex; align-items:center; gap:12px; padding:20px 0}
+.logo{width:40px; height:40px; flex:none}
+.brand{font:800 1.05rem/1 var(--disp); letter-spacing:.01em}
+.brand small{display:block; margin-top:5px; font:500 .74rem/1 var(--body); color:var(--mut)}
+
+.hero{display:grid; gap:20px; align-items:center; padding:8px 0 40px}
+.visual{width:min(78vw,340px); margin:0 auto}
+.visual svg{width:100%; height:auto; overflow:visible; filter:drop-shadow(0 0 28px rgba(25,245,139,.28))}
+.spin{transform-origin:160px 160px; animation:spin 42s linear infinite}
+.spin.r{animation-duration:30s; animation-direction:reverse}
+.pulse-line{stroke-dasharray:4 8; animation:dash 2s linear infinite}
+.coin{animation:bob 5s ease-in-out infinite; transform-origin:160px 160px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes dash{to{stroke-dashoffset:-24}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+.pill{display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border:1px solid var(--line); border-radius:99px; background:rgba(255,255,255,.04); color:var(--mut); font-size:.85rem}
+.pill i{width:8px; height:8px; border-radius:50%; background:var(--g); box-shadow:0 0 10px var(--g); animation:blink 1.8s infinite}
+@keyframes blink{50%{opacity:.35}}
+h1{margin:16px 0 14px; font:800 clamp(1.65rem,7vw,3.1rem)/1.14 var(--disp); letter-spacing:-.01em; text-wrap:balance; hyphens:auto; text-shadow:0 0 40px rgba(139,92,246,.45)}
+.lead{margin:0 0 26px; max-width:46ch; color:var(--mut); font-size:1.04rem}
+.copy{text-align:center}
+.lead{margin-left:auto; margin-right:auto}
+
+/* CTA */
+.cta{position:relative; display:flex; align-items:center; justify-content:center; gap:12px; width:100%; max-width:460px; margin:0 auto; padding:20px 26px; border-radius:18px; overflow:hidden; isolation:isolate;
+  color:#04110a; text-decoration:none; font:800 clamp(.95rem,4vw,1.12rem)/1 var(--disp); letter-spacing:.02em;
+  background:linear-gradient(100deg,#19f58b,#5df0b4 55%,#a78bfa);
+  box-shadow:0 0 0 1px rgba(25,245,139,.5),0 10px 40px -6px rgba(25,245,139,.55),0 0 80px -10px rgba(139,92,246,.6);
+  animation:ring 2.6s ease-out infinite; transition:transform .25s ease,box-shadow .25s ease}
+.cta svg{width:28px; height:28px; flex:none; transition:transform .3s ease}
+.cta::after{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%); transform:translateX(-120%); transition:transform .7s ease}
+.cta:hover,.cta:focus-visible{transform:translateY(-3px) scale(1.02); box-shadow:0 0 0 1px #19f58b,0 14px 56px -4px rgba(25,245,139,.8),0 0 110px -6px rgba(139,92,246,.85); outline:none}
+.cta:hover::after,.cta:focus-visible::after{transform:translateX(120%)}
+.cta:hover svg{transform:rotate(-12deg) translateX(3px)}
+.cta:active{transform:scale(.98)}
+@keyframes ring{0%{box-shadow:0 0 0 1px rgba(25,245,139,.5),0 10px 40px -6px rgba(25,245,139,.55),0 0 0 0 rgba(25,245,139,.45)}
+  100%{box-shadow:0 0 0 1px rgba(25,245,139,.5),0 10px 40px -6px rgba(25,245,139,.55),0 0 0 22px rgba(25,245,139,0)}}
+.note{margin:12px 0 0; color:var(--mut); font-size:.82rem}
+
+/* Benefits */
+.perks{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+.perks li{display:flex; gap:16px; padding:22px 0; border-bottom:1px solid var(--line)}
+.ico{flex:none; width:48px; height:48px; border-radius:14px; display:grid; place-items:center; background:linear-gradient(135deg,rgba(25,245,139,.16),rgba(139,92,246,.2)); border:1px solid rgba(139,92,246,.35); color:var(--g)}
+.ico svg{width:24px; height:24px}
+.perks h3{margin:0 0 4px; font:600 1.02rem/1.3 var(--disp)}
+.perks p{margin:0; color:var(--mut); font-size:.95rem}
+
+.final{padding:44px 0 28px; text-align:center}
+.final h2{margin:0 0 20px; font:800 clamp(1.3rem,5vw,1.9rem)/1.2 var(--disp); text-wrap:balance}
+footer{padding:22px 0 34px; color:#6f7590; font-size:.76rem; text-align:center; border-top:1px solid var(--line)}
+
+@media(min-width:860px){
+  .wrap{padding:0 32px}
+  header{padding:28px 0}
+  .hero{grid-template-columns:1.1fr .9fr; gap:48px; padding:30px 0 64px}
+  .hero .visual{order:2; width:100%; max-width:420px}
+  .copy{text-align:left}
+  .lead{margin-left:0}
+  .cta{margin:0}
+  .perks{display:grid; grid-template-columns:repeat(3,1fr); border-top:0}
+  .perks li{flex-direction:column; border-bottom:0; border-left:1px solid var(--line); padding:6px 28px}
+  .perks li:first-child{border-left:0; padding-left:0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <span class="orb a"></span><span class="orb b"></span>
+  <span class="hex" style="--s:64px;--x:8%;--y:18%;--t:7s"></span>
+  <span class="hex" style="--s:38px;--x:86%;--y:46%;--t:9s"></span>
+  <span class="hex" style="--s:90px;--x:78%;--y:78%;--t:11s"></span>
+  <span class="hex" style="--s:30px;--x:18%;--y:62%;--t:8s"></span>
+  <span class="hex" style="--s:52px;--x:44%;--y:88%;--t:10s"></span>
+</div>
+
+<div class="wrap">
+  <header>
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19f58b"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+      <path d="M20 2l15.6 9v18L20 38 4.4 29V11z" fill="#0c0c14" stroke="url(#lg)" stroke-width="2"/>
+      <path d="M12 24l5-6 4 4 7-9" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="brand">Crypto Pulse<small>Крипто · Аналітика · Навчання</small></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="visual" aria-hidden="true">
+        <svg viewBox="0 0 320 320">
+          <defs>
+            <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19f58b"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+            <radialGradient id="cf" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#1d1d2e"/><stop offset="1" stop-color="#0a0a12"/></radialGradient>
+          </defs>
+          <circle cx="160" cy="160" r="150" fill="none" stroke="rgba(255,255,255,.1)" stroke-dasharray="2 8"/>
+          <g class="spin r"><circle cx="160" cy="160" r="112" fill="none" stroke="url(#gg)" stroke-opacity=".5" stroke-dasharray="40 14"/></g>
+          <g stroke="url(#gg)" stroke-width="1.5" class="pulse-line" opacity=".7">
+            <line x1="160" y1="160" x2="160" y2="12"/><line x1="160" y1="160" x2="288" y2="234"/><line x1="160" y1="160" x2="32" y2="234"/>
+          </g>
+          <g class="spin">
+            <g fill="#0c0c14" stroke="url(#gg)" stroke-width="2">
+              <rect x="146" y="-2" width="28" height="28" rx="7" transform="translate(0 0)"/>
+              <rect x="274" y="220" width="28" height="28" rx="7" transform="rotate(0)"/>
+              <rect x="18" y="220" width="28" height="28" rx="7"/>
+            </g>
+            <g fill="#19f58b"><circle cx="160" cy="12" r="3.5"/><circle cx="288" cy="234" r="3.5" fill="#8b5cf6"/><circle cx="32" cy="234" r="3.5"/></g>
+          </g>
+          <g class="coin">
+            <circle cx="160" cy="160" r="66" fill="url(#cf)" stroke="url(#gg)" stroke-width="3"/>
+            <circle cx="160" cy="160" r="54" fill="none" stroke="rgba(255,255,255,.08)"/>
+            <text x="160" y="188" text-anchor="middle" font-family="Unbounded,Manrope,Arial,sans-serif" font-weight="800" font-size="78" fill="url(#gg)">B</text>
+            <g stroke="url(#gg)" stroke-width="5" stroke-linecap="round"><line x1="150" y1="112" x2="150" y2="123"/><line x1="170" y1="112" x2="170" y2="123"/><line x1="150" y1="197" x2="150" y2="208"/><line x1="170" y1="197" x2="170" y2="208"/></g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="copy">
+        <span class="pill"><i></i>Telegram-канал про криптовалюти</span>
+        <h1>Крипторинок не чекає. Будь на крок попереду</h1>
+        <p class="lead">У каналі Crypto Pulse ми коротко й по суті розбираємо, що відбувається з Bitcoin, альткоїнами та Web3-проєктами, щоб ти не пропускав важливе.</p>
+        <a id="cta" class="cta" data-tg href="https://t.me/+rdFN6ofOAJZlY2Y6" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          ПЕРЕЙТИ В TELEGRAM
+        </a>
+        <p class="note">Відкриється офіційний застосунок Telegram</p>
+      </div>
+    </section>
+
+    <section aria-label="Що ти отримаєш у каналі">
+      <ul class="perks">
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+          <div><h3>Новини та оновлення</h3><p>Головні події крипторинку, лістинги й важливі зміни без зайвого шуму.</p></div>
+        </li>
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg></span>
+          <div><h3>Аналітика ринку</h3><p>Огляди трендів, рівнів і настроїв ринку, щоб бачити ширшу картину.</p></div>
+        </li>
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg></span>
+          <div><h3>Навчання та ресурси</h3><p>Прості матеріали для початківців і добірки корисних сервісів.</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="final">
+      <h2>Приєднуйся до каналу вже зараз</h2>
+      <a class="cta" data-tg href="https://t.me/+rdFN6ofOAJZlY2Y6" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        ПЕРЕЙТИ В TELEGRAM
+      </a>
+    </section>
+  </main>
+
+  <footer>© Crypto Pulse. Матеріали каналу мають інформаційний характер і не є фінансовою порадою. Інвестиції в криптовалюти пов’язані з ризиком.</footer>
+</div>
+
+<script>
+// Усі кнопки беруть посилання з головної кнопки #cta — достатньо змінити її href.
+(function(){
+  var main = document.getElementById('cta');
+  if(!main) return;
+  document.querySelectorAll('[data-tg]').forEach(function(a){ a.href = main.href; });
+})();
+</script>
+</body>
+</html>
